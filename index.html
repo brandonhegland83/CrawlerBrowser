@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Crawler | Browser playtest</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08090b;color:#eadac0;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}
+canvas{background:#100f11;display:block;outline:none;width:min(100vw,46.12676vh);width:min(100vw,46.12676dvh);height:auto;aspect-ratio:393/852;touch-action:none}
+section{position:fixed;text-align:center;width:min(75vw,300px);pointer-events:none}
+h1{font:normal 30px Georgia,serif;letter-spacing:.18em;margin:0 0 22px}
+progress{width:100%;height:6px;accent-color:#c79957}
+p{font:14px system-ui;line-height:1.5}
+</style>
+</head>
+<body>
+<canvas id="game" width="393" height="852" tabindex="0" aria-label="Crawler"></canvas>
+<section id="loading"><h1>CRAWLER</h1><progress max="1" value="0"></progress><p role="status">Loading the floor…</p></section>
+<script src="Build/CrawlerBrowser.loader.js"></script>
+<script>
+const canvas=document.querySelector("canvas"), bar=document.querySelector("progress"), label=document.querySelector("p");
+const fail=e=>{console.error(e);label.textContent="Couldn’t start Crawler. Check that WebGL 2 is enabled, then reload."};
+if(typeof createUnityInstance!=="function") fail("Loader unavailable");
+else createUnityInstance(canvas,{
+ dataUrl:"Build/CrawlerBrowser.data.unityweb",
+ frameworkUrl:"Build/CrawlerBrowser.framework.js.unityweb",
+ codeUrl:"Build/CrawlerBrowser.wasm.unityweb",
+ streamingAssetsUrl:"StreamingAssets",
+ companyName:"Wool Hat Games",productName:"Crawler",productVersion:"0.1.1",
+ devicePixelRatio:Math.min(2, window.devicePixelRatio || 1)
+},p=>{bar.value=p;label.textContent=p<.9?"Loading "+Math.round(p*100)+"%":"Entering the dungeon…"})
+.then(()=>{document.querySelector("section").remove();canvas.focus();window.crawlerReady=true}).catch(fail)
+</script>
+</body>
+</html>
+
